@@ -1,0 +1,159 @@
+<ion-header class="ion-no-border transparente">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button class="boton-vidrio" defaultHref="/tabs/explorar" text="" />
+    </ion-buttons>
+    @if (lugar(); as l) {
+      <ion-buttons slot="end">
+        <ion-button class="boton-vidrio" aria-label="Compartir" (click)="compartir()">
+          <ion-icon slot="icon-only" name="share-social-outline" />
+        </ion-button>
+        <ion-button
+          class="boton-vidrio"
+          [class.favorito]="esFavorito()"
+          [attr.aria-label]="esFavorito() ? 'Quitar de favoritos' : 'Añadir a favoritos'"
+          (click)="alternarFavorito()"
+        >
+          <ion-icon slot="icon-only" [name]="esFavorito() ? 'heart' : 'heart-outline'" />
+        </ion-button>
+      </ion-buttons>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @switch (estado()) {
+    @case ('cargando') {
+      <div class="centro">
+        <ion-spinner name="crescent" color="primary" aria-label="Cargando" />
+      </div>
+    }
+    @case ('error') {
+      <div class="centro">
+        <app-empty-state icono="alert-circle-outline" tono="error" titulo="No pudimos mostrar el lugar" [mensaje]="error()">
+          <ion-button (click)="cargar()">Reintentar</ion-button>
+          <ion-button fill="outline" (click)="irAExplorar()">Volver</ion-button>
+        </app-empty-state>
+      </div>
+    }
+    @case ('ok') {
+      @if (lugar(); as l) {
+        <div class="hero">
+          <img [src]="l.imagen" [alt]="'Foto de ' + l.nombre" appImgFallback />
+        </div>
+
+        <article class="contenido">
+          <span class="chip-categoria">
+            <ion-icon [name]="categoria().icono" aria-hidden="true" />
+            {{ categoria().label }}
+          </span>
+          <h1>{{ l.nombre }}</h1>
+          <p class="ubicacion">
+            <ion-icon name="location-outline" aria-hidden="true" />
+            {{ l.ciudad }}, {{ l.pais }}
+          </p>
+
+          <div class="valoracion">
+            <strong class="media">{{ l.totalValoraciones ? l.valoracionPromedio.toFixed(1) : '—' }}</strong>
+            <div>
+              <app-rating-stars [valor]="l.valoracionPromedio" [tamano]="18" />
+              <span class="num-resenas">
+                {{ l.totalValoraciones }} {{ l.totalValoraciones === 1 ? 'reseña' : 'reseñas' }}
+              </span>
+            </div>
+          </div>
+
+          <section aria-labelledby="titulo-acerca">
+            <h2 id="titulo-acerca">Acerca de este lugar</h2>
+            <p class="descripcion">{{ l.descripcion }}</p>
+          </section>
+
+          @if (l.ubicacion) {
+            <section aria-labelledby="titulo-ubicacion">
+              <h2 id="titulo-ubicacion">Ubicación</h2>
+              <div class="minimapa">
+                <app-mapa [marcadores]="marcador()" [interactivo]="false" [popups]="false" [zoom]="14" />
+              </div>
+              <ion-button
+                expand="block"
+                fill="outline"
+                [href]="urlComoLlegar()"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <ion-icon slot="start" name="navigate-outline" />
+                Cómo llegar
+              </ion-button>
+            </section>
+          }
+
+          <section aria-labelledby="titulo-resenas">
+            <div class="cabecera-resenas">
+              <h2 id="titulo-resenas">Reseñas</h2>
+              <ion-button size="small" [disabled]="ocupado()" (click)="escribirResena()">
+                <ion-icon slot="start" name="chatbubble-outline" />
+                {{ miResena() ? 'Editar la mía' : 'Escribir reseña' }}
+              </ion-button>
+            </div>
+
+            <ul class="resenas">
+              @for (c of l.comentarios; track c._id) {
+                <li class="resena">
+                  <span class="avatar" aria-hidden="true">{{ iniciales(c.autor?.nombre) }}</span>
+                  <div class="resena-cuerpo">
+                    <div class="resena-cabecera">
+                      <div>
+                        <strong>{{ c.autor?.nombre ?? 'Usuario eliminado' }}</strong>
+                        @if (esMia(c)) {
+                          <span class="etiqueta-mia">Tú</span>
+                        }
+                        <div class="resena-meta">
+                          <app-rating-stars [valor]="c.puntuacion" [tamano]="13" />
+                          <span>
+                            {{ fechaRelativa(c.fechaCreacion) }}
+                            @if (c.fechaEdicion) {
+                              <em>(editado)</em>
+                            }
+                          </span>
+                        </div>
+                      </div>
+                      @if (puedeGestionar(c)) {
+                        <div class="resena-acciones">
+                          <ion-button fill="clear" size="small" aria-label="Editar reseña" (click)="editarResena(c)">
+                            <ion-icon slot="icon-only" name="create-outline" />
+                          </ion-button>
+                          <ion-button fill="clear" size="small" color="danger" aria-label="Eliminar reseña" (click)="borrarResena(c)">
+                            <ion-icon slot="icon-only" name="trash-outline" />
+                          </ion-button>
+                        </div>
+                      }
+                    </div>
+                    <p class="resena-texto">{{ c.texto }}</p>
+                  </div>
+                </li>
+              } @empty {
+                <li class="sin-resenas">Todavía no hay reseñas. ¡Sé el primero en opinar!</li>
+              }
+            </ul>
+          </section>
+
+          @if (auth.isAdmin()) {
+            <section class="admin" aria-labelledby="titulo-admin">
+              <h2 id="titulo-admin">Administración</h2>
+              <div class="admin-botones">
+                <ion-button fill="outline" (click)="editarLugar()">
+                  <ion-icon slot="start" name="create-outline" />
+                  Editar lugar
+                </ion-button>
+                <ion-button fill="outline" color="danger" [disabled]="ocupado()" (click)="eliminarLugar()">
+                  <ion-icon slot="start" name="trash-outline" />
+                  Eliminar lugar
+                </ion-button>
+              </div>
+            </section>
+          }
+        </article>
+      }
+    }
+  }
+</ion-content>

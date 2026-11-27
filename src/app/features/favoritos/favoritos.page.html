@@ -1,0 +1,62 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Favoritos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content />
+  </ion-refresher>
+
+  @if (!auth.isLoggedIn()) {
+    <app-empty-state
+      icono="lock-closed-outline"
+      titulo="Inicia sesión"
+      mensaje="Guarda tus lugares favoritos y encuéntralos aquí desde cualquier dispositivo."
+    >
+      <ion-button routerLink="/login" [queryParams]="{ returnUrl: '/tabs/favoritos' }">Iniciar sesión</ion-button>
+      <ion-button fill="outline" routerLink="/registro" [queryParams]="{ returnUrl: '/tabs/favoritos' }">Crear cuenta</ion-button>
+    </app-empty-state>
+  } @else if (cargando()) {
+    <div class="centro">
+      <ion-spinner name="crescent" color="primary" aria-label="Cargando" />
+    </div>
+  } @else if (error() && items().length === 0) {
+    <app-empty-state icono="alert-circle-outline" tono="error" titulo="No pudimos cargar tus favoritos" [mensaje]="error()">
+      <ion-button (click)="cargar()">Reintentar</ion-button>
+    </app-empty-state>
+  } @else {
+    <ion-list class="lista" lines="none">
+      @for (lugar of items(); track lugar._id) {
+        <ion-item-sliding #deslizable>
+          <ion-item class="elemento" button detail="false" [routerLink]="['/lugar', lugar._id]">
+            <img slot="start" class="miniatura" [src]="lugar.imagen" [alt]="'Foto de ' + lugar.nombre" loading="lazy" appImgFallback />
+            <ion-label>
+              <h2>{{ lugar.nombre }}</h2>
+              <p>{{ lugar.ciudad }}, {{ lugar.pais }}</p>
+              <p class="valoracion">
+                <ion-icon name="star" aria-hidden="true" />
+                {{ lugar.totalValoraciones ? lugar.valoracionPromedio.toFixed(1) : 'Sin reseñas' }}
+              </p>
+            </ion-label>
+          </ion-item>
+          <ion-item-options side="end">
+            <ion-item-option color="danger" (click)="quitar(lugar, deslizable)">
+              <ion-icon slot="top" name="heart-dislike-outline" />
+              Quitar
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+      } @empty {
+        <app-empty-state
+          icono="heart-outline"
+          titulo="Aún no tienes favoritos"
+          mensaje="Toca el corazón de un lugar para guardarlo aquí."
+        >
+          <ion-button routerLink="/tabs/explorar">Explorar lugares</ion-button>
+        </app-empty-state>
+      }
+    </ion-list>
+  }
+</ion-content>

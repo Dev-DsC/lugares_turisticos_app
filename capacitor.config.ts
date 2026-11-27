@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'PracticaLugares',
+  appId: 'com.devdsc.lugaresturisticos',
+  appName: 'Lugares Turísticos',
   webDir: 'www'
 };
 

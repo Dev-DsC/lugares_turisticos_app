@@ -1,2 +1,133 @@
-// For information on how to create your own theme, please see:
-// http://ionicframework.com/docs/theming/
+/**
+ * Paleta y tokens de diseño de Lugares Turísticos.
+ * Primary: océano / turquesa · Secondary: atardecer / coral.
+ * https://ionicframework.com/docs/theming/color-generator
+ */
+
+:root {
+  --ion-font-family: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+
+  --ion-color-primary: #0e8fa8;
+  --ion-color-primary-rgb: 14, 143, 168;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0c7e93;
+  --ion-color-primary-tint: #279ab1;
+
+  --ion-color-secondary: #ff7a59;
+  --ion-color-secondary-rgb: 255, 122, 89;
+  --ion-color-secondary-contrast: #2b1408;
+  --ion-color-secondary-contrast-rgb: 43, 20, 8;
+  --ion-color-secondary-shade: #e06b4e;
+  --ion-color-secondary-tint: #ff8769;
+
+  --ion-color-tertiary: #6c5ce7;
+  --ion-color-tertiary-rgb: 108, 92, 231;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #5f51cb;
+  --ion-color-tertiary-tint: #7b6dea;
+
+  --ion-color-success: #1fa971;
+  --ion-color-success-rgb: 31, 169, 113;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #1b9567;
+  --ion-color-success-tint: #35b283;
+
+  --ion-color-warning: #f5b301;
+  --ion-color-warning-rgb: 245, 179, 1;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #d89e01;
+  --ion-color-warning-tint: #f6bb1a;
+
+  --ion-color-danger: #e5484d;
+  --ion-color-danger-rgb: 229, 72, 77;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #ca3f44;
+  --ion-color-danger-tint: #e85a5e;
+
+  --ion-color-medium: #6b7c85;
+  --ion-color-medium-rgb: 107, 124, 133;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #5e6d75;
+  --ion-color-medium-tint: #7a8991;
+
+  --ion-color-light: #eef4f6;
+  --ion-color-light-rgb: 238, 244, 246;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0, 0, 0;
+  --ion-color-light-shade: #d1d7d8;
+  --ion-color-light-tint: #f0f5f7;
+
+  --ion-color-dark: #1b2a33;
+  --ion-color-dark-rgb: 27, 42, 51;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #18252d;
+  --ion-color-dark-tint: #323f47;
+
+  --ion-background-color: #f6f9fa;
+  --ion-background-color-rgb: 246, 249, 250;
+  --ion-text-color: #12232b;
+  --ion-text-color-rgb: 18, 35, 43;
+  --ion-toolbar-background: #ffffff;
+  --ion-tab-bar-background: #ffffff;
+  --ion-item-background: #ffffff;
+
+  /* Tokens propios */
+  --lt-radius-sm: 10px;
+  --lt-radius: 18px;
+  --lt-radius-lg: 26px;
+  --lt-surface: #ffffff;
+  --lt-surface-alt: #eef4f6;
+  --lt-border: rgba(18, 35, 43, 0.08);
+  --lt-text-soft: #5a6b74;
+  --lt-shadow-sm: 0 1px 3px rgba(18, 35, 43, 0.08);
+  --lt-shadow: 0 6px 20px rgba(18, 35, 43, 0.1);
+  --lt-shadow-lg: 0 14px 36px rgba(14, 143, 168, 0.22);
+  --lt-gradient-brand: linear-gradient(135deg, #0e8fa8 0%, #17b6b0 55%, #4fd0b4 100%);
+  --lt-gradient-sunset: linear-gradient(135deg, #ff7a59 0%, #ffa24d 100%);
+  --lt-star: #f5b301;
+}
+
+:root.ion-palette-dark {
+  --ion-color-primary: #3cc3dc;
+  --ion-color-primary-rgb: 60, 195, 220;
+  --ion-color-primary-contrast: #04222a;
+  --ion-color-primary-contrast-rgb: 4, 34, 42;
+  --ion-color-primary-shade: #35abc1;
+  --ion-color-primary-tint: #50c9e0;
+
+  --ion-color-secondary: #ff8f72;
+  --ion-color-secondary-rgb: 255, 143, 114;
+  --ion-color-secondary-shade: #e07e64;
+  --ion-color-secondary-tint: #ff9a7f;
+
+  --ion-color-medium: #98a8b0;
+  --ion-color-medium-rgb: 152, 168, 176;
+  --ion-color-medium-contrast: #0b1418;
+  --ion-color-medium-contrast-rgb: 11, 20, 24;
+  --ion-color-medium-shade: #86949b;
+  --ion-color-medium-tint: #a3b1b8;
+
+  --ion-background-color: #0b1418;
+  --ion-background-color-rgb: 11, 20, 24;
+  --ion-text-color: #e8f1f4;
+  --ion-text-color-rgb: 232, 241, 244;
+  --ion-toolbar-background: #101c22;
+  --ion-tab-bar-background: #101c22;
+  --ion-item-background: #131f26;
+
+  --lt-surface: #131f26;
+  --lt-surface-alt: #1a2a32;
+  --lt-border: rgba(232, 241, 244, 0.09);
+  --lt-text-soft: #9db0b9;
+  --lt-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --lt-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --lt-shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+  --lt-gradient-brand: linear-gradient(135deg, #0b6b80 0%, #0e8f95 55%, #2aa88f 100%);
+}

@@ -1,0 +1,30 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Mapa</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [scrollY]="false">
+  <div class="contenedor-mapa">
+    <app-mapa [marcadores]="marcadores()" (verDetalle)="verDetalle($event)" />
+
+    @if (error()) {
+      <div class="superposicion">
+        <app-empty-state icono="alert-circle-outline" tono="error" titulo="No pudimos cargar el mapa" [mensaje]="error()">
+          <ion-button (click)="cargar()">
+            <ion-icon slot="start" name="refresh-outline" />
+            Reintentar
+          </ion-button>
+        </app-empty-state>
+      </div>
+    } @else if (!cargando() && marcadores().length === 0) {
+      <div class="superposicion">
+        <app-empty-state
+          icono="map-outline"
+          titulo="Aún no hay lugares en el mapa"
+          mensaje="Cuando se añadan lugares con ubicación aparecerán aquí."
+        />
+      </div>
+    }
+  </div>
+</ion-content>

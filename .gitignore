@@ -73,3 +73,6 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Artefactos de herramientas de pruebas
+/.playwright-mcp

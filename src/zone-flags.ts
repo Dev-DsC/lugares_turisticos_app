@@ -1,6 +1,5 @@
 /**
- * Prevents Angular change detection from
- * running with certain Web Component callbacks
+ * Evita que la detección de cambios de Angular se dispare con ciertos
+ * callbacks de Web Components (Ionic usa custom elements).
  */
-// eslint-disable-next-line no-underscore-dangle
-(window as any).__Zone_disable_customElements = true;
+(window as unknown as Record<string, unknown>)['__Zone_disable_customElements'] = true;

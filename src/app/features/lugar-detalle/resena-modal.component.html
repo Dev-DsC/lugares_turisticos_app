@@ -1,0 +1,45 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="cancelar()">Cancelar</ion-button>
+    </ion-buttons>
+    <ion-title>{{ edicion() ? 'Editar reseña' : 'Escribir reseña' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+    @if (nombreLugar()) {
+      <p class="lugar">{{ nombreLugar() }}</p>
+    }
+
+    <div class="bloque">
+      <span class="etiqueta" id="etiqueta-puntuacion">¿Qué puntuación le das?</span>
+      <app-rating-stars
+        [editable]="true"
+        [tamano]="36"
+        [valor]="form.controls.puntuacion.value"
+        (valorChange)="cambiarPuntuacion($event)"
+      />
+      @if (form.controls.puntuacion.invalid && form.controls.puntuacion.touched) {
+        <span class="error" role="alert">Elige una puntuación de 1 a 5</span>
+      }
+    </div>
+
+    <ion-textarea
+      formControlName="texto"
+      label="Tu opinión"
+      labelPlacement="floating"
+      fill="outline"
+      [counter]="true"
+      [maxlength]="max"
+      [autoGrow]="true"
+      rows="5"
+      errorText="Escribe tu reseña (máximo 500 caracteres)"
+    />
+
+    <ion-button type="submit" expand="block" size="large" [disabled]="form.invalid">
+      {{ edicion() ? 'Guardar cambios' : 'Publicar reseña' }}
+    </ion-button>
+  </form>
+</ion-content>
