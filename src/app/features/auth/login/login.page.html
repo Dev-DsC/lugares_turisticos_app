@@ -1,0 +1,62 @@
+<ion-content [fullscreen]="true">
+  <header class="hero">
+    <img src="assets/icon/logo.svg" alt="Logotipo de Lugares Turísticos" />
+    <h1>Lugares Turísticos</h1>
+    <p>Descubre tu próximo destino</p>
+  </header>
+
+  <main class="panel">
+    <form class="formulario" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+      <h2>Inicia sesión</h2>
+
+      @if (error()) {
+        <div class="error-banner" role="alert">
+          <ion-icon name="alert-circle-outline" aria-hidden="true" />
+          {{ error() }}
+        </div>
+      }
+
+      <ion-input
+        formControlName="email"
+        type="email"
+        inputmode="email"
+        autocomplete="email"
+        label="Correo electrónico"
+        labelPlacement="floating"
+        fill="outline"
+        errorText="Introduce un correo válido"
+      >
+        <ion-icon slot="start" name="mail-outline" aria-hidden="true" />
+      </ion-input>
+
+      <ion-input
+        formControlName="password"
+        type="password"
+        autocomplete="current-password"
+        label="Contraseña"
+        labelPlacement="floating"
+        fill="outline"
+        errorText="Introduce tu contraseña"
+      >
+        <ion-icon slot="start" name="lock-closed-outline" aria-hidden="true" />
+        <ion-input-password-toggle slot="end" />
+      </ion-input>
+
+      <ion-button type="submit" expand="block" size="large" [disabled]="enviando()">
+        @if (enviando()) {
+          <ion-spinner name="crescent" />
+        } @else {
+          Entrar
+        }
+      </ion-button>
+    </form>
+
+    <div class="enlaces">
+      <span>
+        ¿No tienes cuenta?
+        <a routerLink="/registro" [queryParams]="{ returnUrl: returnUrl() }">Regístrate</a>
+      </span>
+      <a routerLink="/tabs/explorar">Continuar sin cuenta</a>
+    </div>
+  </main>
+</ion-content>

@@ -1,0 +1,117 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar class="barra-marca">
+    <ion-title>
+      <span class="marca">
+        <img src="assets/icon/logo.svg" alt="" width="28" height="28" />
+        Lugares Turísticos
+      </span>
+    </ion-title>
+  </ion-toolbar>
+  <ion-toolbar class="barra-busqueda">
+    <ion-searchbar
+      placeholder="Busca por nombre, ciudad o país"
+      [debounce]="0"
+      [value]="busqueda()"
+      (ionInput)="onBuscar($event)"
+      aria-label="Buscar lugares"
+      inputmode="search"
+      enterkeyhint="search"
+    />
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content />
+  </ion-refresher>
+
+  <div class="chips" role="group" aria-label="Filtrar por categoría">
+    <ion-chip
+      role="button"
+      tabindex="0"
+      [attr.aria-pressed]="categoria() === ''"
+      [outline]="categoria() !== ''"
+      [color]="categoria() === '' ? 'primary' : undefined"
+      (click)="elegirCategoria('')"
+      (keydown.enter)="elegirCategoria('')"
+    >
+      <ion-label>Todas</ion-label>
+    </ion-chip>
+    @for (cat of categorias; track cat.slug) {
+      <ion-chip
+        role="button"
+        tabindex="0"
+        [attr.aria-pressed]="categoria() === cat.slug"
+        [outline]="categoria() !== cat.slug"
+        [color]="categoria() === cat.slug ? 'primary' : undefined"
+        (click)="elegirCategoria(cat.slug)"
+        (keydown.enter)="elegirCategoria(cat.slug)"
+      >
+        <ion-icon [name]="cat.icono" aria-hidden="true" />
+        <ion-label>{{ cat.label }}</ion-label>
+      </ion-chip>
+    }
+  </div>
+
+  @if (estado() === 'ok' && items().length > 0) {
+    <div class="resumen">
+      <span class="contador">{{ total() }} {{ total() === 1 ? 'lugar' : 'lugares' }}</span>
+      <ion-select
+        class="orden"
+        aria-label="Ordenar por"
+        interface="popover"
+        [value]="orden()"
+        (ionChange)="cambiarOrden($event)"
+      >
+        <ion-select-option value="nombre">Nombre</ion-select-option>
+        <ion-select-option value="valoracion">Mejor valorados</ion-select-option>
+        <ion-select-option value="recientes">Más recientes</ion-select-option>
+      </ion-select>
+    </div>
+  }
+
+  <section class="lista" aria-live="polite">
+    @switch (estado()) {
+      @case ('cargando') {
+        @for (n of esqueletos; track n) {
+          <app-skeleton-card />
+        }
+      }
+      @case ('error') {
+        <app-empty-state icono="alert-circle-outline" tono="error" titulo="No pudimos cargar los lugares" [mensaje]="error()">
+          <ion-button (click)="reintentar()">
+            <ion-icon slot="start" name="refresh-outline" />
+            Reintentar
+          </ion-button>
+        </app-empty-state>
+      }
+      @default {
+        @for (lugar of items(); track lugar._id) {
+          <app-lugar-card [lugar]="lugar" [favorito]="favoritos().has(lugar._id)" (favoritoToggle)="alternarFavorito($event)" />
+        } @empty {
+          <app-empty-state
+            icono="search-outline"
+            titulo="Sin resultados"
+            [mensaje]="hayFiltros() ? 'Prueba con otra búsqueda o quita los filtros.' : 'Todavía no hay lugares publicados.'"
+          >
+            @if (hayFiltros()) {
+              <ion-button fill="outline" (click)="limpiarFiltros()">Quitar filtros</ion-button>
+            }
+          </app-empty-state>
+        }
+      }
+    }
+  </section>
+
+  <ion-infinite-scroll [disabled]="!hayMas() || estado() !== 'ok'" (ionInfinite)="cargarMas($event)">
+    <ion-infinite-scroll-content loadingText="Cargando más lugares..." />
+  </ion-infinite-scroll>
+
+  @if (auth.isAdmin()) {
+    <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+      <ion-fab-button color="secondary" aria-label="Añadir lugar" (click)="irANuevo()">
+        <ion-icon name="add" />
+      </ion-fab-button>
+    </ion-fab>
+  }
+</ion-content>

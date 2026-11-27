@@ -1,0 +1,12 @@
+<div class="vacio" [class.error]="tono() === 'error'">
+  <div class="icono-wrap">
+    <ion-icon [name]="icono()" aria-hidden="true" />
+  </div>
+  <h2>{{ titulo() }}</h2>
+  @if (mensaje()) {
+    <p>{{ mensaje() }}</p>
+  }
+  <div class="acciones">
+    <ng-content />
+  </div>
+</div>

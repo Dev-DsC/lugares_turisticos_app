@@ -1,0 +1,71 @@
+app-mapa {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  .lt-mapa {
+    width: 100%;
+    height: 100%;
+    background: var(--lt-surface-alt);
+    z-index: 0;
+  }
+
+  .lt-marcador {
+    background: transparent;
+    border: 0;
+  }
+
+  .lt-marcador-pin {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50% 50% 50% 0;
+    background: var(--lt-gradient-sunset);
+    border: 2px solid #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transform: rotate(-45deg);
+  }
+
+  .lt-marcador-punto {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .leaflet-popup-content-wrapper {
+    border-radius: 14px;
+    background: var(--lt-surface);
+    color: var(--ion-text-color);
+    box-shadow: var(--lt-shadow);
+  }
+
+  .leaflet-popup-tip {
+    background: var(--lt-surface);
+  }
+
+  .lt-popup {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 140px;
+    margin: 4px 2px;
+  }
+
+  .lt-popup-valoracion {
+    color: var(--lt-text-soft);
+    font-size: 0.82rem;
+  }
+
+  .lt-popup-boton {
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--ion-color-primary);
+    color: var(--ion-color-primary-contrast);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}

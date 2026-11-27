@@ -1,0 +1,144 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/explorar" text="" />
+    </ion-buttons>
+    <ion-title>{{ titulo() }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (cargando()) {
+    <div class="centro">
+      <ion-spinner name="crescent" color="primary" aria-label="Cargando" />
+    </div>
+  } @else if (errorCarga()) {
+    <app-empty-state icono="alert-circle-outline" tono="error" titulo="No pudimos cargar el lugar" [mensaje]="errorCarga()">
+      <ion-button (click)="cargarLugar()">Reintentar</ion-button>
+    </app-empty-state>
+  } @else {
+    <form class="formulario" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+      @if (errorEnvio()) {
+        <div class="error-banner" role="alert">
+          <ion-icon name="alert-circle-outline" aria-hidden="true" />
+          {{ errorEnvio() }}
+        </div>
+      }
+
+      <fieldset>
+        <legend>Información</legend>
+        <ion-input
+          formControlName="nombre"
+          label="Nombre"
+          labelPlacement="floating"
+          fill="outline"
+          [maxlength]="80"
+          errorText="El nombre debe tener entre 2 y 80 caracteres"
+        />
+        <ion-select
+          formControlName="categoria"
+          label="Categoría"
+          labelPlacement="floating"
+          fill="outline"
+          interface="popover"
+          errorText="Elige una categoría"
+        >
+          @for (cat of categorias; track cat.slug) {
+            <ion-select-option [value]="cat.slug">{{ cat.label }}</ion-select-option>
+          }
+        </ion-select>
+        <div class="dos-columnas">
+          <ion-input
+            formControlName="ciudad"
+            label="Ciudad"
+            labelPlacement="floating"
+            fill="outline"
+            [maxlength]="80"
+            errorText="Entre 2 y 80 caracteres"
+          />
+          <ion-input
+            formControlName="pais"
+            label="País"
+            labelPlacement="floating"
+            fill="outline"
+            [maxlength]="80"
+            errorText="Entre 2 y 80 caracteres"
+          />
+        </div>
+        <ion-textarea
+          formControlName="descripcion"
+          label="Descripción"
+          labelPlacement="floating"
+          fill="outline"
+          rows="5"
+          [autoGrow]="true"
+          [counter]="true"
+          [maxlength]="2000"
+          errorText="La descripción debe tener entre 10 y 2000 caracteres"
+        />
+      </fieldset>
+
+      <fieldset>
+        <legend>Imagen</legend>
+        <ion-input
+          formControlName="imagen"
+          type="url"
+          inputmode="url"
+          label="URL de la imagen (https)"
+          labelPlacement="floating"
+          fill="outline"
+          [maxlength]="500"
+          errorText="Introduce una URL https válida (máx. 500 caracteres)"
+        />
+        <div class="previa">
+          @if (imagenPrevia(); as url) {
+            <img [src]="url" alt="Previsualización de la imagen del lugar" appImgFallback />
+          } @else {
+            <img src="assets/img/placeholder.svg" alt="Sin imagen seleccionada" />
+          }
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Ubicación (opcional)</legend>
+        <div class="dos-columnas">
+          <ion-input
+            formControlName="lat"
+            inputmode="decimal"
+            label="Latitud"
+            labelPlacement="floating"
+            fill="outline"
+            errorText="Entre -90 y 90"
+          />
+          <ion-input
+            formControlName="lng"
+            inputmode="decimal"
+            label="Longitud"
+            labelPlacement="floating"
+            fill="outline"
+            errorText="Entre -180 y 180"
+          />
+        </div>
+        @if (ubicacionIncompleta) {
+          <p class="error-texto" role="alert">Indica latitud y longitud, o deja ambas vacías.</p>
+        }
+        <ion-button fill="outline" size="small" [disabled]="localizando()" (click)="usarMiUbicacion()">
+          @if (localizando()) {
+            <ion-spinner slot="start" name="dots" />
+          } @else {
+            <ion-icon slot="start" name="locate-outline" />
+          }
+          Usar mi ubicación
+        </ion-button>
+      </fieldset>
+
+      <ion-button type="submit" expand="block" size="large" [disabled]="guardando()">
+        @if (guardando()) {
+          <ion-spinner name="crescent" />
+        } @else {
+          {{ esEdicion() ? 'Guardar cambios' : 'Crear lugar' }}
+        }
+      </ion-button>
+    </form>
+  }
+</ion-content>

@@ -1,0 +1,56 @@
+.centro {
+  display: grid;
+  place-items: center;
+  min-height: 60%;
+}
+
+.lista {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 16px 24px;
+  background: transparent;
+}
+
+ion-item-sliding {
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-radius: var(--lt-radius);
+  box-shadow: var(--lt-shadow-sm);
+}
+
+.elemento {
+  --background: var(--lt-surface);
+  --padding-start: 12px;
+  --inner-padding-end: 12px;
+  --min-height: 92px;
+}
+
+.miniatura {
+  width: 72px;
+  height: 72px;
+  // Un <img> en slot="start" no recibe el margen que Ionic da a ion-thumbnail/ion-avatar
+  margin: 10px 16px 10px 0;
+  border-radius: 14px;
+  object-fit: cover;
+  background: var(--lt-surface-alt);
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+p {
+  color: var(--lt-text-soft);
+}
+
+.valoracion {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+
+  ion-icon {
+    color: var(--lt-star);
+  }
+}

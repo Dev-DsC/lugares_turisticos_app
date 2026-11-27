@@ -1,0 +1,59 @@
+# Stack completo: MongoDB + API (Express) + Web (Ionic/Angular servido por nginx)
+#   docker compose up -d --build      -> http://localhost:8080
+#   docker compose up -d mongo        -> solo la base de datos (desarrollo local)
+#   docker compose exec api node dist/scripts/seed.js   -> datos de ejemplo
+name: lugares-turisticos
+
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    ports:
+      # 27018 en el host para no chocar con un MongoDB local en 27017
+      - "27018:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  api:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      MONGODB_URI: mongodb://mongo:27017/lugares_turisticos
+      # Obligatorio: define JWT_SECRET (>= 32 caracteres) en un archivo .env junto a este compose
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en .env (ver .env.example)}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      TRUST_PROXY: "true"
+      ADMIN_NOMBRE: ${ADMIN_NOMBRE:-Administrador}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@lugares.test}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin12345!}
+      DEMO_NOMBRE: ${DEMO_NOMBRE:-Viajero Demo}
+      DEMO_EMAIL: ${DEMO_EMAIL:-demo@lugares.test}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-Demo12345!}
+    expose:
+      - "3000"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+volumes:
+  mongo-data:

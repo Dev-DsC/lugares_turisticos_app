@@ -1,0 +1,39 @@
+<article class="card">
+  <a class="enlace" [routerLink]="['/lugar', lugar()._id]" [attr.aria-label]="'Ver ' + lugar().nombre">
+    <div class="foto">
+      <img [src]="lugar().imagen" [alt]="'Foto de ' + lugar().nombre" loading="lazy" appImgFallback />
+      <span class="categoria">
+        <ion-icon [name]="categoria().icono" aria-hidden="true" />
+        {{ categoria().label }}
+      </span>
+    </div>
+    <div class="cuerpo">
+      <div class="fila">
+        <h3>{{ lugar().nombre }}</h3>
+        <span class="valoracion" [attr.aria-label]="'Valoración ' + lugar().valoracionPromedio + ' de 5'">
+          <ion-icon name="star" aria-hidden="true" />
+          @if (lugar().totalValoraciones > 0) {
+            {{ lugar().valoracionPromedio.toFixed(1) }}
+            <small>({{ lugar().totalValoraciones }})</small>
+          } @else {
+            <small>Nuevo</small>
+          }
+        </span>
+      </div>
+      <p class="ubicacion">
+        <ion-icon name="location-outline" aria-hidden="true" />
+        {{ lugar().ciudad }}, {{ lugar().pais }}
+      </p>
+    </div>
+  </a>
+  <button
+    type="button"
+    class="corazon"
+    [class.activo]="favorito()"
+    [attr.aria-label]="favorito() ? 'Quitar de favoritos' : 'Añadir a favoritos'"
+    [attr.aria-pressed]="favorito()"
+    (click)="alternarFavorito($event)"
+  >
+    <ion-icon [name]="favorito() ? 'heart' : 'heart-outline'" aria-hidden="true" />
+  </button>
+</article>

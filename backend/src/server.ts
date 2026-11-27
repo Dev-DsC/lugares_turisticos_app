@@ -1,45 +1,32 @@
-import cors from 'cors';
-import dotenv from 'dotenv';
+import { createApp } from './app';
+import { env } from './config/env';
+import { connectDB, disconnectDB } from './db';
 
-dotenv.config();
-
-import express from 'express';
-import mongoose from 'mongoose';
-import lugaresRouter from './routes/lugares.routes';
-import authRouter from './routes/auth.routes';
-
-const app = express();
-const PORT = Number(process.env['PORT']) || 3000;
-const mongoUri = process.env['MONGODB_URI'];
-
-if (!mongoUri) {
-  throw new Error('Falta MONGODB_URI en el archivo .env');
-}
-
-app.use(cors());
-app.use(express.json());
-
-app.use('/api/lugares', lugaresRouter);
-app.use('/api/auth', authRouter);
-
-app.get('/api/salud', (_request, response) => {
-  response.json({
-    mensaje: 'La API de lugares turísticos está funcionando',
+async function main(): Promise<void> {
+  await connectDB();
+  const app = createApp();
+  const server = app.listen(env.PORT, () => {
+    console.log(`API escuchando en http://localhost:${env.PORT}/api`);
   });
-});
 
-async function iniciarServidor(): Promise<void> {
-  try {
-    await mongoose.connect(mongoUri!);
-    console.log('Conectado a MongoDB');
-
-    app.listen(PORT, () => {
-      console.log(`API disponible en http://localhost:${PORT}`);
+  let cerrando = false;
+  const apagar = (senal: string) => {
+    if (cerrando) return;
+    cerrando = true;
+    console.log(`${senal} recibida, cerrando...`);
+    const forzado = setTimeout(() => process.exit(1), 10000);
+    forzado.unref();
+    server.close(() => {
+      disconnectDB()
+        .catch((err) => console.error(err))
+        .finally(() => process.exit(0));
     });
-  } catch (error) {
-    console.error('No fue posible conectar con MongoDB:', error);
-    process.exit(1);
-  }
+  };
+  process.on('SIGINT', () => apagar('SIGINT'));
+  process.on('SIGTERM', () => apagar('SIGTERM'));
 }
 
-iniciarServidor();
+main().catch((err) => {
+  console.error('No se pudo iniciar el servidor:', err);
+  process.exit(1);
+});

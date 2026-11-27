@@ -1,0 +1,90 @@
+<ion-content [fullscreen]="true">
+  <header class="hero">
+    <img src="assets/icon/logo.svg" alt="Logotipo de Lugares Turísticos" />
+    <h1>Crea tu cuenta</h1>
+    <p>Guarda favoritos y comparte tus reseñas</p>
+  </header>
+
+  <main class="panel">
+    <form class="formulario" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+      <h2>Regístrate</h2>
+
+      @if (error()) {
+        <div class="error-banner" role="alert">
+          <ion-icon name="alert-circle-outline" aria-hidden="true" />
+          {{ error() }}
+        </div>
+      }
+
+      <ion-input
+        formControlName="nombre"
+        type="text"
+        autocomplete="name"
+        label="Nombre"
+        labelPlacement="floating"
+        fill="outline"
+        errorText="El nombre debe tener entre 2 y 50 caracteres"
+      >
+        <ion-icon slot="start" name="person-outline" aria-hidden="true" />
+      </ion-input>
+
+      <ion-input
+        formControlName="email"
+        type="email"
+        inputmode="email"
+        autocomplete="email"
+        label="Correo electrónico"
+        labelPlacement="floating"
+        fill="outline"
+        errorText="Introduce un correo válido"
+      >
+        <ion-icon slot="start" name="mail-outline" aria-hidden="true" />
+      </ion-input>
+
+      <ion-input
+        formControlName="password"
+        type="password"
+        autocomplete="new-password"
+        label="Contraseña"
+        labelPlacement="floating"
+        fill="outline"
+        helperText="Entre 8 y 72 caracteres"
+        errorText="La contraseña debe tener entre 8 y 72 caracteres"
+      >
+        <ion-icon slot="start" name="lock-closed-outline" aria-hidden="true" />
+        <ion-input-password-toggle slot="end" />
+      </ion-input>
+
+      <ion-input
+        formControlName="confirmar"
+        type="password"
+        autocomplete="new-password"
+        label="Confirmar contraseña"
+        labelPlacement="floating"
+        fill="outline"
+        [class.ion-invalid]="noCoinciden"
+        [class.ion-touched]="noCoinciden"
+        errorText="Las contraseñas no coinciden"
+      >
+        <ion-icon slot="start" name="lock-closed-outline" aria-hidden="true" />
+        <ion-input-password-toggle slot="end" />
+      </ion-input>
+
+      <ion-button type="submit" expand="block" size="large" [disabled]="enviando()">
+        @if (enviando()) {
+          <ion-spinner name="crescent" />
+        } @else {
+          Crear cuenta
+        }
+      </ion-button>
+    </form>
+
+    <div class="enlaces">
+      <span>
+        ¿Ya tienes cuenta?
+        <a routerLink="/login" [queryParams]="{ returnUrl: returnUrl() }">Inicia sesión</a>
+      </span>
+      <a routerLink="/tabs/explorar">Continuar sin cuenta</a>
+    </div>
+  </main>
+</ion-content>

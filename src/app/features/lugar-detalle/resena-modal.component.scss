@@ -1,0 +1,25 @@
+form {
+  display: grid;
+  gap: 20px;
+}
+
+.lugar {
+  margin: 0;
+  color: var(--lt-text-soft);
+  font-weight: 600;
+}
+
+.bloque {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.etiqueta {
+  font-weight: 700;
+}
+
+.error {
+  color: var(--ion-color-danger);
+  font-size: 0.85rem;
+}

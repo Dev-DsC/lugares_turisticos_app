@@ -1,0 +1,55 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="contenedor">
+    @if (auth.user(); as user) {
+      <section class="tarjeta-usuario">
+        <span class="avatar" aria-hidden="true">{{ iniciales(user.nombre) }}</span>
+        <h1>{{ user.nombre }}</h1>
+        <p class="email">{{ user.email }}</p>
+        <span class="rol" [class.admin]="user.role === 'admin'">
+          {{ user.role === 'admin' ? 'Administrador' : 'Usuario' }}
+        </span>
+        <div class="stat">
+          <ion-icon name="heart-outline" aria-hidden="true" />
+          <strong>{{ favoritos.total() }}</strong>
+          {{ favoritos.total() === 1 ? 'favorito' : 'favoritos' }}
+        </div>
+      </section>
+    } @else {
+      <app-empty-state
+        icono="person-circle-outline"
+        titulo="Aún no has iniciado sesión"
+        mensaje="Crea una cuenta para guardar favoritos y escribir reseñas."
+      >
+        <ion-button routerLink="/login" [queryParams]="{ returnUrl: '/tabs/perfil' }">Iniciar sesión</ion-button>
+        <ion-button fill="outline" routerLink="/registro" [queryParams]="{ returnUrl: '/tabs/perfil' }">Crear cuenta</ion-button>
+      </app-empty-state>
+    }
+
+    <ion-list class="ajustes" lines="full" [inset]="true">
+      <ion-item>
+        <ion-icon slot="start" name="moon-outline" aria-hidden="true" />
+        <ion-toggle [checked]="theme.oscuro()" (ionChange)="cambiarTema($event)">Modo oscuro</ion-toggle>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-icon slot="start" name="information-circle-outline" aria-hidden="true" />
+        <ion-label>
+          <h3>Acerca de</h3>
+          <p>{{ nombreApp }} · versión {{ version }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    @if (auth.isLoggedIn()) {
+      <ion-button class="salir" expand="block" fill="outline" color="danger" (click)="cerrarSesion()">
+        <ion-icon slot="start" name="log-out-outline" />
+        Cerrar sesión
+      </ion-button>
+    }
+  </div>
+</ion-content>

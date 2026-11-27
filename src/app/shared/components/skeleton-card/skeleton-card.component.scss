@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+
+.card {
+  overflow: hidden;
+  border-radius: var(--lt-radius);
+  background: var(--lt-surface);
+  box-shadow: var(--lt-shadow-sm);
+}
+
+.imagen {
+  width: 100%;
+  height: 170px;
+  margin: 0;
+}
+
+.cuerpo {
+  padding: 14px 16px 16px;
+}
+
+.linea {
+  height: 14px;
+  margin: 0 0 10px;
+  border-radius: 8px;
+}
+
+.titulo {
+  width: 65%;
+  height: 18px;
+}
+
+.subtitulo {
+  width: 40%;
+}
+
+.corta {
+  width: 25%;
+  margin-bottom: 0;
+}

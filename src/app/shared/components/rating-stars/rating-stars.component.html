@@ -1,0 +1,23 @@
+@if (editable()) {
+  <div class="estrellas editable" role="radiogroup" aria-label="Puntuación" (keydown)="tecla($event)">
+    @for (n of posiciones(); track n) {
+      <button
+        type="button"
+        class="estrella"
+        role="radio"
+        [attr.aria-checked]="n === valor()"
+        [attr.aria-label]="n + (n === 1 ? ' estrella' : ' estrellas')"
+        [attr.tabindex]="tabindex(n)"
+        (click)="elegir(n)"
+      >
+        <ion-icon [name]="n <= valor() ? 'star' : 'star-outline'" [style.fontSize.px]="tamano()" aria-hidden="true" />
+      </button>
+    }
+  </div>
+} @else {
+  <div class="estrellas" role="img" [attr.aria-label]="etiqueta()">
+    @for (tipo of tipos(); track $index) {
+      <ion-icon [name]="icono(tipo)" [style.fontSize.px]="tamano()" aria-hidden="true" />
+    }
+  </div>
+}
