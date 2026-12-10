@@ -2,6 +2,7 @@
   "name": "lugares-turisticos",
   "version": "1.0.0",
   "author": "Dev-DsC",
+  "license": "MIT",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
