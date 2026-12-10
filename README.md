@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="docs/screenshots/banner.png" alt="Lugares Turísticos: app móvil para descubrir, reseñar y guardar destinos" width="100%" />
+<img src="docs/screenshots/banner.png" alt="Lugares Turísticos: mobile app to discover, review and save travel destinations" width="100%" />
 
 # Lugares Turísticos
 
-**App móvil full-stack para descubrir destinos, reseñarlos con estrellas, guardarlos en favoritos y verlos en un mapa.**
-Ionic 8 + Angular 18 en el cliente, API REST con Express 5 + MongoDB, todo tipado con TypeScript y empaquetado con Docker.
+**Full-stack mobile app to discover destinations, rate them with stars, save favorites and see them on a map.**
+Ionic 8 + Angular 18 on the client, REST API with Express 5 + MongoDB, fully typed with TypeScript and packaged with Docker.
 
 [![CI](https://github.com/Dev-DsC/lugares_turisticos_app/actions/workflows/ci.yml/badge.svg)](https://github.com/Dev-DsC/lugares_turisticos_app/actions/workflows/ci.yml)
 ![Ionic](https://img.shields.io/badge/Ionic-8-3880FF?logo=ionic&logoColor=white)
@@ -20,225 +20,232 @@ Ionic 8 + Angular 18 en el cliente, API REST con Express 5 + MongoDB, todo tipad
 
 ---
 
-## Índice
+> The app UI is in Spanish. Internal docs in [`docs/`](docs/) are also in Spanish (marked "Internal docs (Spanish)" below).
 
-- [Capturas](#capturas)
-- [Funcionalidades](#funcionalidades)
+## Table of contents
+
+- [Screenshots](#screenshots)
+- [Features](#features)
 - [Stack](#stack)
-- [Arquitectura](#arquitectura)
-- [Seguridad](#seguridad)
-- [Puesta en marcha](#puesta-en-marcha)
-- [Tests y calidad](#tests-y-calidad)
+- [Architecture](#architecture)
+- [Security](#security)
+- [Getting started](#getting-started)
+- [Tests and quality](#tests-and-quality)
 - [API](#api)
-- [Decisiones técnicas](#decisiones-técnicas)
+- [Technical decisions](#technical-decisions)
 - [Roadmap](#roadmap)
-- [Autor](#autor)
+- [License](#license)
+- [Author](#author)
 
-## Capturas
+## Screenshots
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/01-explorar.png" width="240" alt="Explorar lugares" /><br /><sub><b>Explorar</b>: búsqueda, categorías y orden</sub></td>
-    <td align="center"><img src="docs/screenshots/04-detalle.png" width="240" alt="Detalle de un lugar" /><br /><sub><b>Detalle</b>: valoración, descripción y mapa</sub></td>
-    <td align="center"><img src="docs/screenshots/05-resenas.png" width="240" alt="Reseñas del lugar" /><br /><sub><b>Reseñas</b>: edición/borrado del propio autor</sub></td>
+    <td align="center"><img src="docs/screenshots/01-explorar.png" width="240" alt="Explore places" /><br /><sub><b>Explore</b>: search, categories and sorting</sub></td>
+    <td align="center"><img src="docs/screenshots/04-detalle.png" width="240" alt="Place detail" /><br /><sub><b>Detail</b>: rating, description and map</sub></td>
+    <td align="center"><img src="docs/screenshots/05-resenas.png" width="240" alt="Place reviews" /><br /><sub><b>Reviews</b>: authors can edit or delete their own</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/02-mapa.png" width="240" alt="Mapa de lugares" /><br /><sub><b>Mapa</b> con Leaflet + OpenStreetMap</sub></td>
-    <td align="center"><img src="docs/screenshots/03-mapa-popup.png" width="240" alt="Popup del mapa" /><br /><sub>Popup con valoración y acceso al detalle</sub></td>
-    <td align="center"><img src="docs/screenshots/06-resena-modal.png" width="240" alt="Escribir reseña" /><br /><sub>Reseña con estrellas accesibles</sub></td>
+    <td align="center"><img src="docs/screenshots/02-mapa.png" width="240" alt="Places map" /><br /><sub><b>Map</b> with Leaflet + OpenStreetMap</sub></td>
+    <td align="center"><img src="docs/screenshots/03-mapa-popup.png" width="240" alt="Map popup" /><br /><sub>Popup with rating and link to the detail page</sub></td>
+    <td align="center"><img src="docs/screenshots/06-resena-modal.png" width="240" alt="Write a review" /><br /><sub>Review form with accessible star rating</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/07-login.png" width="240" alt="Inicio de sesión" /><br /><sub><b>Login</b> con validación inline</sub></td>
-    <td align="center"><img src="docs/screenshots/08-favoritos.png" width="240" alt="Favoritos" /><br /><sub><b>Favoritos</b> sincronizados con la API</sub></td>
-    <td align="center"><img src="docs/screenshots/09-perfil.png" width="240" alt="Perfil" /><br /><sub><b>Perfil</b>, rol y modo oscuro</sub></td>
+    <td align="center"><img src="docs/screenshots/07-login.png" width="240" alt="Sign in" /><br /><sub><b>Login</b> with inline validation</sub></td>
+    <td align="center"><img src="docs/screenshots/08-favoritos.png" width="240" alt="Favorites" /><br /><sub><b>Favorites</b> synced with the API</sub></td>
+    <td align="center"><img src="docs/screenshots/09-perfil.png" width="240" alt="Profile" /><br /><sub><b>Profile</b>, role and dark mode</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/10-admin-form.png" width="240" alt="Formulario de administración" /><br /><sub><b>Admin</b>: alta/edición con previsualización</sub></td>
-    <td align="center"><img src="docs/screenshots/11-dark-explorar.png" width="240" alt="Modo oscuro" /><br /><sub><b>Modo oscuro</b> persistente</sub></td>
-    <td align="center"><img src="docs/screenshots/12-dark-resenas.png" width="240" alt="Reseñas en modo oscuro" /><br /><sub>Detalle en modo oscuro</sub></td>
+    <td align="center"><img src="docs/screenshots/10-admin-form.png" width="240" alt="Admin form" /><br /><sub><b>Admin</b>: create/edit with preview</sub></td>
+    <td align="center"><img src="docs/screenshots/11-dark-explorar.png" width="240" alt="Dark mode" /><br /><sub><b>Dark mode</b>, persisted</sub></td>
+    <td align="center"><img src="docs/screenshots/12-dark-resenas.png" width="240" alt="Reviews in dark mode" /><br /><sub>Detail page in dark mode</sub></td>
   </tr>
 </table>
 
-## Funcionalidades
+## Features
 
-| Invitado | Usuario registrado | Administrador |
+| Guest | Registered user | Administrator |
 |---|---|---|
-| Explorar el catálogo con **búsqueda con debounce**, **filtro por categoría**, **orden** (nombre, valoración, recientes), **scroll infinito** y **pull-to-refresh** | Todo lo del invitado | Todo lo del usuario |
-| Ver el **detalle** con valoración media, descripción y mini-mapa | Escribir **una reseña por lugar** (1-5 ★ + texto) y editarla o borrarla | **Crear, editar y eliminar** lugares con formulario validado y previsualización de imagen |
-| **Mapa** con todos los lugares geolocalizados | Guardar **favoritos** (actualización optimista con rollback) | Moderar (editar/borrar) cualquier reseña |
-| **Compartir** (Web Share API / portapapeles) y **“Cómo llegar”** (Google Maps) | **Perfil** con rol, nº de favoritos y cierre de sesión | “Usar mi ubicación” para rellenar coordenadas |
+| Browse the catalog with **debounced search**, **category filter**, **sorting** (name, rating, newest), **infinite scroll** and **pull-to-refresh** | Everything a guest can do | Everything a user can do |
+| View the **detail page** with average rating, description and mini-map | Write **one review per place** (1-5 stars + text), then edit or delete it | **Create, edit and delete** places with a validated form and image preview |
+| **Map** with every geolocated place | Save **favorites** (optimistic update with rollback) | Moderate (edit/delete) any review |
+| **Share** (Web Share API / clipboard) and **directions** (Google Maps) | **Profile** with role, favorites count and sign out | "Use my location" to fill in coordinates |
 
-Además: **modo oscuro** persistente, skeletons de carga, estados vacíos y de error con reintento, fallback de imágenes, accesibilidad (roles ARIA, `alt`, navegación por teclado en las estrellas, zoom permitido) y sesión restaurada al abrir la app (`GET /auth/me`).
+Also: persistent **dark mode**, loading skeletons, empty and error states with retry, image fallbacks, accessibility (ARIA roles, `alt` text, keyboard navigation on the star rating, zoom allowed) and session restore on app start (`GET /auth/me`).
 
 ## Stack
 
-| Capa | Tecnologías |
+| Layer | Technologies |
 |---|---|
-| **App** | Ionic 8 (componentes standalone), Angular 18 (signals, control flow `@if/@for`, interceptores funcionales, lazy loading), Capacitor 6, RxJS, Leaflet, Plus Jakarta Sans |
+| **App** | Ionic 8 (standalone components), Angular 18 (signals, `@if/@for` control flow, functional interceptors, lazy loading), Capacitor 6, RxJS, Leaflet, Plus Jakarta Sans |
 | **API** | Node.js, Express 5, TypeScript (strict), Mongoose 9, zod, JWT (HS256), bcrypt, helmet, express-rate-limit, morgan |
-| **Datos** | MongoDB 8 (reseñas embebidas, índice único con *collation*) |
-| **Calidad** | Vitest + Supertest (API contra Mongo real), Karma + Jasmine (app), ESLint, GitHub Actions |
-| **Infra** | Docker multi-stage, docker compose (Mongo + API + nginx), nginx como proxy inverso y servidor de la SPA |
+| **Data** | MongoDB 8 (embedded reviews, unique index with *collation*) |
+| **Quality** | Vitest + Supertest (API against a real Mongo), Karma + Jasmine (app), ESLint, GitHub Actions |
+| **Infra** | Multi-stage Docker, docker compose (Mongo + API + nginx), nginx as reverse proxy and SPA server |
 
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
-  subgraph APP["📱 App Ionic + Angular (web / Capacitor)"]
-    P[Páginas standalone] --> S[Servicios con signals]
-    S --> I[Interceptor JWT<br/>solo hacia la API]
+  subgraph APP["📱 Ionic + Angular app (web / Capacitor)"]
+    P[Standalone pages] --> S[Services with signals]
+    S --> I[JWT interceptor<br/>API requests only]
   end
 
-  I -- "HTTP + JSON" --> N[nginx<br/>SPA + proxy /api]
+  I -- "HTTP + JSON" --> N[nginx<br/>SPA + /api proxy]
   N --> M
 
-  subgraph API["🛡️ API Express 5"]
-    M[helmet · CORS · rate limit] --> R[Rutas]
-    R --> V[Validación zod]
-    V --> A[Auth JWT + roles]
-    A --> C[Controladores]
-    C --> E[Manejador de errores]
+  subgraph API["🛡️ Express 5 API"]
+    M[helmet · CORS · rate limit] --> R[Routes]
+    R --> V[zod validation]
+    V --> A[JWT auth + roles]
+    A --> C[Controllers]
+    C --> E[Error handler]
   end
 
   C --> DB[(MongoDB 8)]
-  P -. teselas .-> OSM[(OpenStreetMap)]
+  P -. tiles .-> OSM[(OpenStreetMap)]
 ```
 
 ```text
 .
 ├── src/app
-│   ├── core/          # modelos, servicios (auth, lugares, favoritos, tema…), interceptor, guards, utilidades
-│   ├── shared/        # componentes reutilizables: lugar-card, rating-stars, mapa, skeleton, empty-state
-│   └── features/      # explorar, mapa, favoritos, perfil, lugar-detalle, lugar-form, auth (login/registro)
+│   ├── core/          # models, services (auth, lugares, favoritos, theme...), interceptor, guards, utilities
+│   ├── shared/        # reusable components: lugar-card, rating-stars, mapa, skeleton, empty-state
+│   └── features/      # explorar, mapa, favoritos, perfil, lugar-detalle, lugar-form, auth (login/register)
 ├── backend/src
-│   ├── config/        # validación del entorno con zod (falla al arrancar si algo falta)
-│   ├── middleware/    # auth (JWT + roles), validate (zod), error (respuestas JSON uniformes)
-│   ├── controllers/   # lógica de cada recurso
+│   ├── config/        # environment validation with zod (fails at startup if anything is missing)
+│   ├── middleware/    # auth (JWT + roles), validate (zod), error (uniform JSON responses)
+│   ├── controllers/   # logic for each resource
 │   ├── routes/        # auth, lugares, usuarios
-│   ├── models/        # Usuario y Lugar (reseñas embebidas)
-│   ├── schemas/       # contratos de entrada
+│   ├── models/        # Usuario and Lugar (embedded reviews)
+│   ├── schemas/       # input contracts
 │   └── scripts/seed.ts
-├── backend/tests/     # 42 tests de integración
-├── docs/              # API, auditoría, estado, arquitectura y capturas
+├── backend/tests/     # 42 integration tests
+├── docs/              # API, audit, status, architecture and screenshots (Spanish)
 ├── docker-compose.yml
 └── .github/workflows/ci.yml
 ```
 
-Más detalle en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md).
+More detail in [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md) (Internal docs, Spanish).
 
-## Seguridad
+## Security
 
-El proyecto partió de una versión funcional que **auditó a fondo**: 23 hallazgos (2 críticos, 6 altos) documentados con su impacto y su corrección en [`docs/AUDITORIA.md`](docs/AUDITORIA.md). Lo más relevante:
+The project started from a working version that was **audited in depth**: 23 findings (2 critical, 6 high), each documented with its impact and fix in [`docs/AUDITORIA.md`](docs/AUDITORIA.md) (Internal docs, Spanish). Highlights:
 
-- 🔑 **Sin secretos por defecto**: la API no arranca si `JWT_SECRET` falta o tiene menos de 32 caracteres; algoritmo fijado a HS256.
-- 🙈 **Sin fuga de datos personales**: los endpoints públicos solo exponen el `nombre` de los autores, nunca su email (cubierto por test).
-- 🚦 **Rate limiting**: 10 intentos / 15 min en login y registro; 300 / 15 min global.
-- ⏱️ **Sin enumeración de usuarios**: el login compara contra un hash señuelo aunque el email no exista.
-- 🧱 **Defensa en profundidad**: helmet, CORS con lista blanca, JSON ≤ 10 KB, validación zod con longitudes máximas, URLs de imagen solo `https`, regex de búsqueda escapada, ObjectId validados, errores sin stack.
-- 👮 **Autorización en el servidor**: el rol se recarga de la BD en cada petición; la UI solo oculta lo que el backend ya prohíbe (403).
-- 📲 **Token acotado**: el interceptor solo envía el JWT a la URL de la API y no confunde una contraseña errónea con una sesión expirada.
+- 🔑 **No default secrets**: the API refuses to start if `JWT_SECRET` is missing or shorter than 32 characters; algorithm pinned to HS256.
+- 🙈 **No personal data leaks**: public endpoints expose only the author's `nombre`, never their email (covered by a test).
+- 🚦 **Rate limiting**: 10 attempts / 15 min on login and registration; 300 / 15 min globally.
+- ⏱️ **No user enumeration**: login compares against a decoy hash even when the email does not exist.
+- 🧱 **Defense in depth**: helmet, CORS allowlist, JSON body ≤ 10 KB, zod validation with maximum lengths, `https`-only image URLs, escaped search regex, validated ObjectIds, errors without stack traces.
+- 👮 **Server-side authorization**: the role is reloaded from the database on every request; the UI only hides what the backend already forbids (403).
+- 📲 **Scoped token**: the interceptor sends the JWT only to the API URL and does not mistake a wrong password for an expired session.
 
-## Puesta en marcha
+## Getting started
 
-### Opción A: todo con Docker (recomendada)
+### Option A: everything with Docker (recommended)
 
-Requisitos: Docker Desktop.
+Requirements: Docker Desktop.
 
 ```bash
 git clone https://github.com/Dev-DsC/lugares_turisticos_app.git
 cd lugares_turisticos_app
-cp .env.example .env        # define un JWT_SECRET propio (mín. 32 caracteres)
+cp .env.example .env        # set your own JWT_SECRET (min. 32 characters)
 docker compose up -d --build
-docker compose exec api node dist/scripts/seed.js   # datos de ejemplo
+docker compose exec api node dist/scripts/seed.js   # sample data
 ```
 
-Abre **http://localhost:8080** (la API queda detrás de nginx en `/api`).
+Open **http://localhost:8080** (the API sits behind nginx at `/api`).
 
-### Opción B: desarrollo local
+### Option B: local development
 
-Requisitos: Node.js ≥ 20 y Docker (solo para MongoDB).
+Requirements: Node.js >= 20 and Docker (only for MongoDB).
 
 ```bash
-# 1. Base de datos (MongoDB en localhost:27018)
+# 1. Database (MongoDB on localhost:27018)
 docker compose up -d mongo
 
-# 2. API → http://localhost:3000/api
+# 2. API -> http://localhost:3000/api
 cd backend
-cp .env.example .env        # ajusta JWT_SECRET
+cp .env.example .env        # adjust JWT_SECRET
 npm install
 npm run seed
 npm run dev
 
-# 3. App → http://localhost:4200 (en otra terminal, desde la raíz)
+# 3. App -> http://localhost:4200 (in another terminal, from the repo root)
 npm install
 npm start
 ```
 
-### Cuentas de demostración
+### Demo accounts
 
-Las crea `npm run seed` (solo para entornos locales; cámbialas en `.env`):
+Created by `npm run seed` (local environments only; change them in `.env`):
 
-| Rol | Email | Contraseña |
+| Role | Email | Password |
 |---|---|---|
-| Administrador | `admin@lugares.test` | `Admin12345!` |
-| Usuario | `demo@lugares.test` | `Demo12345!` |
+| Administrator | `admin@lugares.test` | `Admin12345!` |
+| User | `demo@lugares.test` | `Demo12345!` |
 
-### Compilar para Android / iOS
+### Build for Android / iOS
 
 ```bash
 npm run build
-npx cap add android         # o ios
+npx cap add android         # or ios
 npx cap sync
 npx cap open android
 ```
 
-En un build nativo la app se sirve desde `capacitor://localhost`, así que `apiUrl` en `src/environments/environment.prod.ts` debe ser una URL absoluta de la API (y ese origen debe estar en `CORS_ORIGINS`).
+In a native build the app is served from `capacitor://localhost`, so `apiUrl` in `src/environments/environment.prod.ts` must be an absolute API URL (and that origin must be listed in `CORS_ORIGINS`).
 
-## Tests y calidad
+## Tests and quality
 
-| Suite | Herramientas | Qué cubre | Comando |
+| Suite | Tools | Coverage | Command |
 |---|---|---|---|
-| **API (42 tests)** | Vitest + Supertest + MongoDB real | registro/login/me, tokens falsificados, validaciones, permisos 403, CRUD, búsqueda con caracteres especiales, reseña única y promedio, favoritos, que ningún detalle exponga emails, cabeceras de seguridad, JSON malformado | `cd backend && npm test` |
-| **App (61 tests)** | Karma + Jasmine (Chrome headless) | AuthService, interceptor (token solo a la API, 401 de login), guards, servicios HTTP, favoritos optimistas, estrellas, utilidades | `npm run test:ci` |
-| **Estático** | TypeScript strict + ESLint | sin `any`, plantillas estrictas | `npm run lint` · `cd backend && npm run typecheck` |
+| **API (42 tests)** | Vitest + Supertest + real MongoDB | register/login/me, forged tokens, validation, 403 permissions, CRUD, search with special characters, one review per user and average rating, favorites, no detail endpoint exposing emails, security headers, malformed JSON | `cd backend && npm test` |
+| **App (61 tests)** | Karma + Jasmine (headless Chrome) | AuthService, interceptor (token only to the API, login 401), guards, HTTP services, optimistic favorites, stars, utilities | `npm run test:ci` |
+| **Static** | TypeScript strict + ESLint | no `any`, strict templates | `npm run lint` · `cd backend && npm run typecheck` |
 
-La [pipeline de CI](.github/workflows/ci.yml) ejecuta en cada push: typecheck, tests y build de la API (con un servicio MongoDB), lint, tests y build de la app, y la construcción de las imágenes Docker.
+The [CI pipeline](.github/workflows/ci.yml) runs on every push: API typecheck, tests and build (with a MongoDB service), app lint, tests and build, and the Docker image builds.
 
 ## API
 
-Contrato completo con tipos y códigos de error en [`docs/API.md`](docs/API.md).
+Full contract with types and error codes in [`docs/API.md`](docs/API.md) (Internal docs, Spanish).
 
-| Método | Ruta | Acceso |
+| Method | Route | Access |
 |---|---|---|
-| `POST` | `/api/auth/registro` · `/api/auth/login` | público (rate limit) |
-| `GET` | `/api/auth/me` | usuario |
-| `GET` | `/api/lugares?q=&categoria=&orden=&page=&limit=` | público |
-| `GET` | `/api/lugares/mapa` · `/api/lugares/:id` | público |
+| `POST` | `/api/auth/registro` · `/api/auth/login` | public (rate limited) |
+| `GET` | `/api/auth/me` | user |
+| `GET` | `/api/lugares?q=&categoria=&orden=&page=&limit=` | public |
+| `GET` | `/api/lugares/mapa` · `/api/lugares/:id` | public |
 | `POST` `PUT` `DELETE` | `/api/lugares[/:id]` | admin |
-| `POST` | `/api/lugares/:id/comentarios` | usuario (1 por lugar) |
-| `PUT` `DELETE` | `/api/lugares/:id/comentarios/:comentarioId` | autor o admin |
-| `GET` · `PUT` `DELETE` | `/api/usuarios/me/favoritos[/:lugarId]` | usuario |
-| `GET` | `/api/salud` | público |
+| `POST` | `/api/lugares/:id/comentarios` | user (1 per place) |
+| `PUT` `DELETE` | `/api/lugares/:id/comentarios/:comentarioId` | author or admin |
+| `GET` · `PUT` `DELETE` | `/api/usuarios/me/favoritos[/:lugarId]` | user |
+| `GET` | `/api/salud` | public |
 
-## Decisiones técnicas
+## Technical decisions
 
-- **Reseñas embebidas en el lugar**: siempre se leen con él y son pocas; con una reseña por usuario el documento queda acotado. El promedio se recalcula al escribir, no al leer.
-- **Explorar sin cuenta**: lectura pública y escritura autenticada, como cualquier app de viajes; se pide login justo cuando hace falta, conservando la ruta de vuelta.
-- **Signals para el estado de sesión y favoritos**: evita leer `localStorage` en cada ciclo de detección de cambios y permite derivar `isAdmin`/`isLoggedIn` con `computed`.
-- **Contrato primero**: `docs/API.md` es la fuente de verdad compartida por la API y la app, que se desarrollaron en paralelo contra él.
-- **Tests de API contra MongoDB real** en lugar de mocks: los índices únicos con *collation* y el comportamiento de Mongoose se prueban de verdad.
-- **Leaflet cargado con `import()` dinámico**: el mapa no pesa en el bundle inicial.
+- **Reviews embedded in the place**: they are always read together with it and there are few of them; with one review per user the document stays bounded. The average is recalculated on write, not on read.
+- **Browse without an account**: public reads and authenticated writes, like any travel app; login is requested only when needed, keeping the return route.
+- **Signals for session and favorites state**: avoids reading `localStorage` on every change detection cycle and lets `isAdmin`/`isLoggedIn` be derived with `computed`.
+- **Contract first**: `docs/API.md` is the source of truth shared by the API and the app, which were developed in parallel against it.
+- **API tests against a real MongoDB** instead of mocks: unique indexes with *collation* and Mongoose behavior are tested for real.
+- **Leaflet loaded with dynamic `import()`**: the map stays out of the initial bundle.
 
 ## Roadmap
 
-- [ ] Subida de imágenes (S3 / Cloudinary) en lugar de URLs.
-- [ ] Refresh tokens y almacenamiento seguro del token en nativo (Keychain / Keystore).
-- [ ] Tests E2E con Playwright en la CI.
-- [ ] Notificaciones push cuando respondan a una reseña.
-- [ ] Internacionalización (es / en).
+- [ ] Image uploads (S3 / Cloudinary) instead of URLs.
+- [ ] Refresh tokens and secure token storage on native (Keychain / Keystore).
+- [ ] E2E tests with Playwright in CI.
+- [ ] Push notifications when someone replies to a review.
+- [ ] Internationalization (es / en).
 
-## Autor
+## License
 
-Desarrollado por **Dalton Cornejo** ([@Dev-DsC](https://github.com/Dev-DsC)) como proyecto de portafolio full-stack móvil: diseño de API REST segura, app híbrida con Ionic/Angular, testing y despliegue con contenedores.
+Released under the [MIT License](LICENSE).
 
-<sub>Fotografías de los lugares: [Wikimedia Commons](https://commons.wikimedia.org), bajo las licencias indicadas en la página de cada archivo. Mapas © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright).</sub>
+## Author
+
+Built by **Dalton Cornejo** ([@Dev-DsC](https://github.com/Dev-DsC) · [LinkedIn](https://www.linkedin.com/in/dalton-cornejo/)) as a full-stack mobile portfolio project: secure REST API design, a hybrid app with Ionic/Angular, testing and container-based deployment.
+
+<sub>Place photos: [Wikimedia Commons](https://commons.wikimedia.org), under the licenses listed on each file's page. Maps © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.</sub>
