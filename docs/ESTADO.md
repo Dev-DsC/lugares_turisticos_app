@@ -1,10 +1,10 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-27 · versión 1.0.0_
+_Última actualización: 2026-12-09 · versión 1.0.0_
 
 ## Resumen
 
-App funcional de punta a punta (invitado, usuario y admin), verificada manualmente en navegador móvil (dev y build de producción en Docker) y con tests automáticos en verde. **Nada está commiteado todavía.**
+App funcional de punta a punta (invitado, usuario y admin), verificada manualmente en navegador móvil (dev y build de producción en Docker) y con tests automáticos en verde. Repositorio **público** desde el 2026-12-09 (PR #1 y #2 fusionados en `main`, CI en verde).
 
 | Verificación | Resultado |
 |---|---|
@@ -21,7 +21,13 @@ App funcional de punta a punta (invitado, usuario y admin), verificada manualmen
 | REQ07 | API REST | ✅ Express 5 con contrato en `docs/API.md` |
 | REQ08 | Usuarios y roles; editar/eliminar comentario solo el propietario | ✅ JWT + roles `user`/`admin`; dueño o admin |
 
-## Hecho en esta iteración
+## Portafolio (2026-12-09)
+
+- README traducido al inglés (la UI y `docs/` siguen en español) y `LICENSE` MIT (PR #2).
+- Escaneo de todo el historial con gitleaks antes de publicar: solo los placeholders de `.env.example`; nunca se commiteó un `.env`.
+- Repo pasado a público con descripción y topics. Es uno de los 6 repos fijados del perfil.
+
+## Hecho en la iteración v1.0
 
 - Auditoría completa (23 hallazgos) → `docs/AUDITORIA.md`, todos corregidos.
 - API reescrita por capas (config/zod, middleware, controllers, schemas), seguridad endurecida, seed con 11 lugares reales y cuentas demo, 42 tests de integración, Dockerfile.
@@ -47,5 +53,5 @@ App funcional de punta a punta (invitado, usuario y admin), verificada manualmen
 - Las teselas de OpenStreetMap no son aptas para tráfico alto (política de uso): usar un proveedor propio en producción.
 - Token JWT en `localStorage`; en nativo debería ir a almacenamiento seguro (roadmap).
 - Si `ADMIN_PASSWORD` no se define, el seed usa la contraseña demo: cambiarla fuera de local.
-- No hay carpetas nativas (`android/`, `ios/`) ni archivo `LICENSE`.
+- No hay carpetas nativas (`android/`, `ios/`).
 - `backend/.env` se regeneró con un `JWT_SECRET` nuevo (el anterior tenía 31 caracteres); copia del original en `backend/.env.bak` (ignorado por git).
